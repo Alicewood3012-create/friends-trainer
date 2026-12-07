@@ -1584,7 +1584,7 @@ function rtinit(){
 $("#who").innerHTML=Object.keys(NM).map(k=>`<option value="${k}">${NM[k]}</option>`).join("");
 $("#who").value=VIEW||"yulia";
 if(P.lang&&prof().langs.includes(P.lang))LANG=P.lang;
-home();rtinit();
+applyBonus();home();rtinit();
 if(!P.me)gate();else if(prof().langs.length>1&&!P.lang)langPick();
 
 
