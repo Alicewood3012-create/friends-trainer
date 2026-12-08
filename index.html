@@ -1341,6 +1341,7 @@ function cd(){
  $("#yes").onclick=()=>mark(c,"k");$("#no").onclick=()=>mark(c,"n");
 }
 function mark(c,v){ST[kid(c)]=v;save();v=="k"?G.k++:G.n++;i++;cd()}
+function lockEnd(){const bs=[...document.querySelectorAll("#app .q button")];bs.forEach(b=>{b.disabled=true;b.style.opacity=".55"});setTimeout(()=>bs.forEach(b=>{b.disabled=false;b.style.opacity=""}),1000)}
 function cend(){
  app.innerHTML=`<div class="q"><h2>Done</h2><p>Know: <b>${G.k}</b><br>Don’t know: <b>${G.n}</b></p>`+
  (G.n?`<button class="btn wide" onclick="fo='n';go('quiz')">Practise “Don’t know”: quiz</button><button class="btn wide" onclick="fo='n';go('gap')">Practise “Don’t know”: gaps</button>`:"")+
@@ -1386,6 +1387,7 @@ function fin(){
  (nk.length?`<button class="btn g wide" onclick="addK()">Add to “Know” (${nk.length})</button>`:"")+
  (bad.length?`<button class="btn wide" onclick="rnd(sh(bad.slice()))">Try again: mistakes only (${bad.length})</button>`:"")+
  `<button class="btn o wide" onclick="G.done=new Set();rnd(sh(G.pool.slice()))">Start over (shuffled)</button><button class="btn o wide" onclick="hub()">Back</button></div>`;
+ lockEnd();
 }
 function addK(){G.pool.filter(c=>G.done.has(kid(c))).forEach(c=>{ST[kid(c)]="k"});save();fin()}
 function BDclear(){if(bt())P.boardT[BT]=[];else if(LANG=="ko")P.boardK=[];else P.board=[]}
@@ -1592,6 +1594,7 @@ function cend(){
  app.innerHTML=`<div class="q"><h2>Done</h2><p>Know: <b>${G.k}</b><br>Don’t know: <b>${G.n}</b></p>`+
  (G.n?`<button class="btn wide" onclick="onlyN('quiz')">Practise “Don’t know”: quiz</button>`:"")+
  `<button class="btn o wide" onclick="hub()">Back</button></div>`;
+ lockEnd();
 }
 function onlyN(m){P.sel.s={new:0,n:1,k:0};save();go(m)}
 /* ---- quiz / gaps ---- */
