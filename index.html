@@ -856,7 +856,7 @@ let P={me:"",d:{yulia:{},nastya:{}},up:{},board:[],custom:[]};
 try{const x=JSON.parse(localStorage.getItem("ft_pr3")||"null");if(x&&x.d)P=Object.assign(P,x)}catch(e){}
 let VIEW=P.me,ST=P.d[VIEW]=P.d[VIEW]||{};
 const NM={yulia:"Yulia",nastya:"Nastya"};
-const save=()=>{try{localStorage.setItem("ft_pr3",JSON.stringify(P))}catch(e){}if(window.cq)cq()};
+const save=()=>{try{localStorage.setItem("ft_pr3",JSON.stringify(P))}catch(e){}try{if(window.cq)cq()}catch(e){}};
 const canEdit=()=>!!VIEW&&VIEW==P.me;
 const MD=$("#md");
 const app=$("#app");
@@ -1770,7 +1770,7 @@ if(!P.me)gate();else if(prof().langs.length>1&&!P.lang)langPick();
 
 /* ---- cloud sync (Firebase Realtime Database, REST) ---- */
 const FB="https://friends-trainer-default-rtdb.asia-southeast1.firebasedatabase.app/sync/";
-const CS={st:""};let _ct=null,_pulled=false,_np=false;
+const CS={st:""};var _ct=null,_pulled=false,_np=false;
 const csSet=t=>{CS.st=t;const e=document.getElementById("csst");if(e)e.textContent=t};
 const raw=()=>{try{localStorage.setItem("ft_pr3",JSON.stringify(P))}catch(e){}};
 const tm=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
