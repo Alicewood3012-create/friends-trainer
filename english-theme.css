@@ -74,15 +74,45 @@ body:has(#who option[value="nastya"]:checked):not(:has(#rt .kosay)):has(#app .ho
   --profile-scene: url('nastya-thai-toast.webp');
   --profile-shade: linear-gradient(90deg, #0b302f44, transparent 28%, transparent 74%, #0b302f44);
 }
-body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay))::before {
+body:has(#who option[value="zhenya"]:checked):not(:has(#rt .kosay)) {
+  isolation: isolate;
+  --profile-scene: url('zhenya-scene-empty.webp');
+  --profile-shade: linear-gradient(#2a121c30, #2a121c30);
+  --scene-fallback: url('zhenya-scene-empty.webp');
+}
+body:has(#who option[value="zhenya"]:checked):not(:has(#rt .kosay)):has(#app .home) {
+  --profile-scene: url('zhenya-scene.webp');
+  --profile-shade: linear-gradient(90deg, #2a121c55, transparent 26%, transparent 74%, #2a121c55);
+}
+body:has(#who option[value="nastya2"]:checked):not(:has(#rt .kosay)) {
+  isolation: isolate;
+  --profile-scene: url('nastya2-scene-empty.webp');
+  --profile-shade: linear-gradient(#111d1430, #111d1430);
+  --scene-fallback: url('nastya2-scene-empty.webp');
+}
+body:has(#who option[value="nastya2"]:checked):not(:has(#rt .kosay)):has(#app .home) {
+  --profile-scene: url('nastya2-scene.webp');
+  --profile-shade: linear-gradient(90deg, #111d1455, transparent 26%, transparent 74%, #111d1455);
+}
+body:has(#who option[value="artak"]:checked):not(:has(#rt .kosay)) {
+  isolation: isolate;
+  --profile-scene: url('artak-scene-empty.webp');
+  --profile-shade: linear-gradient(#0e162430, #0e162430);
+  --scene-fallback: url('artak-scene-empty.webp');
+}
+body:has(#who option[value="artak"]:checked):not(:has(#rt .kosay)):has(#app .home) {
+  --profile-scene: url('artak-scene.webp');
+  --profile-shade: linear-gradient(90deg, #0e162455, transparent 26%, transparent 74%, #0e162455);
+}
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay))::before {
   display: block;
   inset: 0;
   background: var(--profile-shade), var(--profile-scene) center / cover no-repeat;
 }
-body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) #app .hero2 {
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)) #app .hero2 {
   display: none;
 }
-body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home {
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)) .home {
   padding: 16px;
   text-align: start;
   border: 1px solid #d6b589;
@@ -90,13 +120,13 @@ body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):chec
   background: #fff3dd;
   box-shadow: var(--shadow);
 }
-body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home :is(.ttl, .hs) {
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)) .home :is(.ttl, .hs) {
   color: var(--tx);
 }
-body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home .btn.wide {
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)) .home .btn.wide {
   width: 100%;
 }
-body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):not(:has(#app .home))
+body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)):not(:has(#app .home))
   :is(#app > .ttl, #app > .gpw, #app > .pg, #app > .back, .wl > summary) {
   padding: .45em .75em;
   border-radius: 10px;
@@ -104,7 +134,7 @@ body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):chec
   color: var(--tx);
 }
 @media (min-width: 1101px) {
-  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):has(#app .home) .wrap {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)):has(#app .home) .wrap {
     min-height: 100svh;
     grid-template-columns: 220px minmax(0, 1fr) clamp(280px, 24vw, 340px);
     grid-template-areas: "bar bar bar" "sd . app" "sd . rt";
@@ -112,15 +142,15 @@ body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):chec
   }
 }
 @media (max-width: 1100px) {
-  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)) .home {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)) .home {
     margin-top: clamp(225px, 36vh, 410px);
   }
 }
 @media (max-width: 740px) {
-  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):has(#app .home) .wrap {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)):has(#app .home) .wrap {
     grid-template-areas: "bar" "app" "sd" "rt";
   }
-  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"]):checked):not(:has(#rt .kosay)):has(#app .home)::before {
+  body:has(#who option:is([value="yulia"], [value="dasha"], [value="nastya"], [value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay)):has(#app .home)::before {
     background: var(--profile-shade),
                 var(--profile-scene) center 45% / auto max(36svh, 50vw) no-repeat,
                 var(--scene-fallback, url('central-park-empty.webp')) center / cover no-repeat;

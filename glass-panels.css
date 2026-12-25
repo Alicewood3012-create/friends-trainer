@@ -65,3 +65,37 @@ body .gb b {
 :is(.ep, .sdh, .gb, .btn, .opt, .chip, .mk):hover:not(:disabled) {
   --glass-edge: #ffffff8a;
 }
+
+body:has(#who option[value="zhenya"]:checked):not(:has(#rt .kosay)) {
+  --glass-rgb: 89 45 62;
+  --glass-active: 117 66 55;
+  --glass-ink: #FFF7ED;
+  --glass-muted: #FFF7ED;
+  --glass-edge: #fff7ed4d;
+}
+
+body:has(#who option[value="nastya2"]:checked):not(:has(#rt .kosay)) {
+  --glass-rgb: 51 70 53;
+  --glass-active: 101 70 37;
+  --glass-ink: #FFF7ED;
+  --glass-muted: #FFF7ED;
+  --glass-edge: #fff7ed4d;
+}
+
+body:has(#who option[value="artak"]:checked):not(:has(#rt .kosay)) {
+  --glass-rgb: 36 53 77;
+  --glass-active: 104 67 36;
+  --glass-ink: #FFF7ED;
+  --glass-muted: #FFF7ED;
+  --glass-edge: #fff7ed4d;
+}
+
+/* Matte plates and main-colour buttons for the three newer profiles. */
+body:has(#who option:is([value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay))
+  :is(.bar, #sd, .home, .q, .card, .sel, .pod, .mdc, .ml, .wl ul, .bc) {
+  --glass-opacity: .84;
+}
+body:has(#who option:is([value="zhenya"], [value="nastya2"], [value="artak"]):checked):not(:has(#rt .kosay))
+  .btn:not(.o):not(.g) {
+  --surface-rgb: var(--glass-rgb);
+}
